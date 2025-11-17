@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expenses</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* PAGE CONTAINER */
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--card-light);
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(16, 24, 40, 0.08);
+            animation: enterUp .4s ease both;
+        }
+
+        body.theme-dark .container {
+            background: var(--card-dark);
+            box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+        }
+
+        /* LABEL HEADERS */
+        .container h2 {
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        /* INPUTS */
+        .input {
+            width: 100%;
+            margin: 10px 0;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(0, 0, 0, 0.12);
+            font-size: 16px;
+            background: #fff;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        .input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 123, 0, 0.25);
+        }
+
+        body.theme-dark .input {
+            background: #141b2c;
+            border-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-dark);
+        }
+
+        body.theme-dark .input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 123, 0, 0.4);
+        }
+
+        /* BUTTON */
+        .btn {
+            margin-top: 10px;
+            padding: 12px 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .btn:hover {
+            background: #e56f00;
+        }
+
+        /* TABLE */
+        .table {
+            width: 100%;
+            margin-top: 16px;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 12px;
+            background: var(--card-light);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        body.theme-dark .table {
+            background: var(--card-dark);
+            box-shadow: 0 6px 25px rgba(2, 6, 23, 0.6);
+        }
+
+        .table th {
+            background: var(--accent);
+            color: #fff;
+            padding: 14px;
+            font-size: 16px;
+            text-align: left;
+        }
+
+        .table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        body.theme-dark .table td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-dark);
+        }
+
+        .table tr:hover {
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        body.theme-dark .table tr:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+    </style>
+</head>
+
+<body>
+
+    <body>
+        <header class="navbar">
+            <div class="nav-left">
+                <a class="brand" href="index.html">PrimeFit</a>
+            </div>
+            <nav class="nav-right">
+                <a class="nav-link" href="index.html">Home</a>
+                <a class="nav-link" href="dashboard.html">Dashboard</a>
+                <a class="nav-link" href="members.html">Members</a>
+                <a class="nav-link" href="expenses.html">Expenses</a>
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+            </nav>
+        </header>
+
+
+        <div class="container">
+            <h2>Add Expense</h2>
+
+
+            <input class="input" id="expenseName" placeholder="Expense Title">
+            <input class="input" id="expenseAmount" placeholder="Amount">
+
+
+            <button class="btn" onclick="addExpense()">Add Expense</button>
+
+
+            <h2 style="margin-top:30px;">Expense List</h2>
+            <table class="table" id="expenseTable"></table>
+        </div>
+
+
+        <script src="expenses.js"></script>
+        <script src="script.js"></script>
+    </body>
+</body>
+
+</html>
